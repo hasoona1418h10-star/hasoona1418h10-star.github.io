@@ -15,7 +15,7 @@ img,.icon{display:block}
 .skip:focus{top:10px}
 .wrap{width:min(86%,1200px);margin:auto}
 header{background:#fffdf6;position:relative;z-index:5;box-shadow:0 1px 0 #6144220c}
-.bar,nav,.brand,.btn,.actions,.platform,.round,footer .wrap,.controls{display:flex;align-items:center}
+.bar,nav,.brand,.btn,.actions,.round,footer .wrap,.controls{display:flex;align-items:center}
 .bar,footer .wrap{justify-content:space-between;min-height:84px}
 .brand{gap:10px;font:650 1.88rem/1 var(--title);letter-spacing:-.035em;white-space:nowrap}
 nav{gap:clamp(23px,3.2vw,54px);font-size:.98rem;font-weight:700}
@@ -40,10 +40,12 @@ h1,h2,h3{font-family:var(--title);line-height:1.15;font-weight:600;letter-spacin
 .rays:after{right:.13em;top:-.002em;transform:rotate(-34deg)}
 .pitch h2{font-size:clamp(23px,2.23vw,32px);font-weight:550}
 .pitch p{margin:14px 0 28px;max-width:24em;line-height:1.5;color:#41565a;font-size:clamp(18px,1.48vw,21px)}
-.actions{gap:clamp(20px,2.2vw,34px)}
-.platform{gap:9px;font-size:14px;line-height:1.25;font-weight:700;color:#41575a}
-.platform b{display:block;font:550 18px var(--title);color:var(--ink)}
-.platform .icon{width:29px;height:32px;color:var(--ink)}
+.actions{gap:clamp(20px,2.2vw,34px);flex-wrap:wrap}
+.btn.store{gap:11px;background:var(--ink);box-shadow:0 5px #08272a,0 9px 15px #10464320;padding:9px 24px;text-align:left;white-space:nowrap}
+.btn.store:hover{background:#082e32}
+.store span{font:700 13px/1.15 Nunito,sans-serif}
+.store b{display:block;font:550 23px/1.05 var(--title)}
+.store .icon{width:30px;height:32px}
 .art{position:absolute;top:47%;transform:translateY(-50%);width:64%;right:-6%}
 .art img{width:100%;height:auto;position:relative}
 .art:before,.art:after{content:"";position:absolute;top:21%;right:-16%;background:#fffefa90;border-radius:50px;width:25%;height:7%;box-shadow:0 -20px 0 -8px #fffefa66;z-index:-1}
@@ -126,7 +128,8 @@ details[open] summary:after{content:"−"}
   .brand{font-size:1.65rem}
   .intro{min-height:480px}
   .pitch p{max-width:22em}
-  .actions .btn{font-size:1rem;padding:15px 21px}
+  .actions .btn:not(.store){font-size:1rem;gap:10px;padding:15px 17px}
+  .btn.store{padding:7px 15px}
   .art{right:-7%}
   .slides .left{left:-52px}
   .slides .right{right:-52px}
@@ -140,11 +143,12 @@ details[open] summary:after{content:"−"}
   .pitch h2{max-width:15em}
   .pitch p{font-size:17px;max-width:19em}
   .hero h1{font-size:9.1vw}
-  .platform{font-size:12px;gap:4px}
-  .platform .icon{width:22px}
-  .platform b{font-size:15px}
+  .store span{font-size:11px}
+  .store b{font-size:20px}
+  .store .icon{width:24px;height:27px}
   .actions{gap:14px}
-  .actions .btn{font-size:.96rem;gap:8px;padding:14px 18px}
+  .btn.store{padding:8px 11px;gap:8px}
+  .actions .btn:not(.store){font-size:.96rem;gap:8px;padding:14px 13px}
   footer .wrap{justify-content:center;flex-wrap:wrap;gap:14px 30px;padding:26px 0}
 }
 @media(max-width:740px){
@@ -178,9 +182,15 @@ details[open] summary:after{content:"−"}
   .strip{padding-inline:8%;scroll-padding-inline:8%}
   .thread{display:none}
 }
+@media(max-width:410px){
+  .actions{gap:16px 12px}
+  .btn.store{padding:6px 12px;gap:6px}
+  .actions .btn:not(.store){font-size:16px;padding:13px 12px}
+}
+@media(max-width:359px){
+  .actions .btn{width:min(100%,205px)}
+}
 @media(max-width:380px){
-  .actions{gap:12px}
-  .actions .btn{font-size:16px;padding:13px 14px}
   footer nav{font-size:14px;gap:13px}
 }
 @media(prefers-reduced-motion:reduce){
